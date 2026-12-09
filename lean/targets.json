@@ -24,6 +24,30 @@
           "value": "提高重数上限会保留所有原有分拆。这个问题考察每种幂多允许使用一次，是否总会提高分拆数的上极限增长指数。"
         }
       },
+      "review": {
+        "boundary_cases": "All zero digits give the sole partition of zero. Base expansions give exactly one partition at k=ℓ−1, including ℓ=2 and k=1. Starting each tail at N≥2 excludes the undefined ordinary logarithmic ratios at n=0 and n=1.",
+        "correspondence": {
+          "conclusion": "The proposition requires the exponent at k to be strictly less than the exponent at k+1 in the same radix. The strict inequality has the same direction as the displayed question in §3.",
+          "correspondence": "The sum a(i)ℓ^i, coordinate bounds and subtype cardinality give exactly the coefficient count in §2. Natural logarithms provide the same quotient for any common logarithm base greater than one. The infimum of all admissible tail suprema gives the source limsup.",
+          "definitions": "Section 1 defines b_{k,ℓ}(n) by partitions into powers of ℓ with at most k copies per power. The §2 generating product uses exponent i for the power attached to the ith digit. The Lean subtype counts the resulting multiplicity functions once each and the readout uses their cardinality.",
+          "hypotheses": "The outer quantifier covers every natural radix ℓ ≥ 2 and the inner quantifier covers every natural bound k ≥ ℓ−1. The explicit §3 bound admits k=1 at radix two. Each exponent takes natural inputs in every tail starting at N ≥ 2.",
+          "reviewer": "site-review-gR1iVA_ZqG1TwTnh8UjjPNjJAwxUa8hpv-x2qhVgfdA",
+          "scope": "The target captures the full universal upper-exponent display raised by Coons in §3. The adjoining liminf question, CW2 and the other digit-set questions have their own source locations. The fixed TrureTuring result concerns the negation of this upper-exponent statement.",
+          "source_statement": "Michael Coons, arXiv:2611.08109v1, §3, printed page 7, asks whether the limsup of log b_{k,ℓ}(n)/log n is strictly less than its counterpart at k+1 for all k ≥ ℓ−1. The display follows “As a generalisation, we ask whether it is always the case that”."
+        },
+        "dependencies": "The target uses Mathlib finite-support sums, natural cardinality, Real.log and the complete order on EReal. Section 2 confirms the indexing in the count, and the formal target uses only the displayed definitions and parameter inequalities.",
+        "domains": "Radices, multiplicity limits, digit positions, coefficients and partitioned integers are natural numbers. A multiplicity function has finite support and carries the bound at every position. Logarithmic ratios are real and the tail suprema and infimum live in EReal.",
+        "evidence": {
+          "audit_sha256": "a2efde3edff1e118f20a33d0cd22d359437d7e2edbb55da94966c344924eb6e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "51b1e02399153f3df9ece9de64e9907e1acfdd1266f5b5cbd699b90518679f75"
+        },
+        "nonvacuity": "For each allowed ℓ and k, ordinary base-ℓ digits give at least one representative of each n, and any occupied position satisfies ℓ^i≤n, so there are only finitely many representatives. The thresholds include N=2 and every eligible tail contains n=N.",
+        "preparer": "site-publication-563c5cb2bac59abb02db15a9c9b3c152609c7552",
+        "reviewer": "site-review-gR1iVA_ZqG1TwTnh8UjjPNjJAwxUa8hpv-x2qhVgfdA",
+        "source_sha256": "509ea623af61fd82fd9f1f27e0af75351bc7e7515bc868ec9800e802cb45eab9",
+        "target_digest": "a6ebd6d2a9d33b546a88e0ae50ec68440e0091bea5965415778fd69978e3c3b5"
+      },
       "source": {
         "authors": [
           "Michael Coons"
@@ -34,7 +58,7 @@
         "revision": "563c5cb2bac59abb02db15a9c9b3c152609c7552",
         "sha256": "509ea623af61fd82fd9f1f27e0af75351bc7e7515bc868ec9800e802cb45eab9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a6ebd6d2a9d33b546a88e0ae50ec68440e0091bea5965415778fd69978e3c3b5"
     }
   }
