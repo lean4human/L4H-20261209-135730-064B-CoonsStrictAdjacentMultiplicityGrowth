@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-135730-064B-CoonsStrictAdjacentMultiplicityGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers \\(\\ell\\ge 2\\), \\(k\\ge \\ell-1\\), and \\(n\\ge 0\\), let \\(b_{k,\\ell}(n)\\) be the number of partitions of \\(n\\) into powers of \\(\\ell\\), using each power at most \\(k\\) times. Thus \\(b_{k,\\ell}(n)\\) counts the finitely supported sequences \\((a_i)_{i\\ge 0}\\) with \\(a_i\\in\\{0,\\ldots,k\\}\\) and \\(\\sum_{i\\ge 0}a_i\\ell^i=n\\).\n\nWrite \\(A(k,\\ell)=\\limsup_{n\\to\\infty}\\frac{\\log b_{k,\\ell}(n)}{\\log n}\\). For every integer \\(\\ell\\ge 2\\) and every integer \\(k\\ge \\ell-1\\), is\n\\[\nA(k,\\ell)<A(k+1,\\ell)?\n\\]",
+          "title": "Do ℓ-ary partition limsup exponents strictly increase with the multiplicity bound? (Coons)",
+          "value": "Increasing the allowed multiplicity preserves every existing partition. The strict comparison asks whether one extra allowed copy at each power always increases the upper polynomial growth exponent of the counts."
+        },
+        "zh": {
+          "statement": "对整数 \\(\\ell\\ge 2\\)、\\(k\\ge \\ell-1\\) 和 \\(n\\ge 0\\)，记 \\(b_{k,\\ell}(n)\\) 为把 \\(n\\) 分拆成 \\(\\ell\\) 的幂、且每种幂最多使用 \\(k\\) 次的方案数。也就是说，\\(b_{k,\\ell}(n)\\) 计数满足 \\(a_i\\in\\{0,\\ldots,k\\}\\) 且 \\(\\sum_{i\\ge 0}a_i\\ell^i=n\\) 的有限支撑序列 \\((a_i)_{i\\ge 0}\\)。\n\n记 \\(A(k,\\ell)=\\limsup_{n\\to\\infty}\\frac{\\log b_{k,\\ell}(n)}{\\log n}\\)。对每个整数 \\(\\ell\\ge 2\\) 和每个整数 \\(k\\ge \\ell-1\\)，是否都有\n\\[\nA(k,\\ell)<A(k+1,\\ell)?\n\\]",
+          "title": "ℓ 进制分拆的上极限增长指数是否随重数上限严格递增？（Coons）",
+          "value": "提高重数上限会保留所有原有分拆。这个问题考察每种幂多允许使用一次，是否总会提高分拆数的上极限增长指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael Coons"
+        ],
+        "locator": "§3, “Further remarks,” printed p. 7, the displayed limsup comparison after “As a generalisation, we ask whether it is always the case that” in the final paragraph before Acknowledgements.",
+        "path": "README.md",
+        "prior_credit": "Michael Coons posed the strict limsup comparison in §3. The TrureTuring contributors established A(5,4) = A(6,4) = 1/2 and used this equality to refute the universal comparison.",
+        "revision": "563c5cb2bac59abb02db15a9c9b3c152609c7552",
+        "sha256": "509ea623af61fd82fd9f1f27e0af75351bc7e7515bc868ec9800e802cb45eab9"
+      },
+      "state": "preparing",
+      "target_digest": "a6ebd6d2a9d33b546a88e0ae50ec68440e0091bea5965415778fd69978e3c3b5"
+    }
+  }
 }
