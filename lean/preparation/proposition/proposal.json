@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers \\(\\ell\\ge 2\\), \\(k\\ge \\ell-1\\), and \\(n\\ge 0\\), let \\(b_{k,\\ell}(n)\\) be the number of partitions of \\(n\\) into powers of \\(\\ell\\), using each power at most \\(k\\) times. Thus \\(b_{k,\\ell}(n)\\) counts the finitely supported sequences \\((a_i)_{i\\ge 0}\\) with \\(a_i\\in\\{0,\\ldots,k\\}\\) and \\(\\sum_{i\\ge 0}a_i\\ell^i=n\\).",
+      "id": "partition-count",
+      "lean_fragment": "noncomputable def CoonsAdjacentGrowth.weight (ell : ℕ) (a : ℕ →₀ ℕ) : ℕ :=\n  a.sum (fun i d => d * ell ^ i)\n\n/-- Partitions with at most `k` copies of each power of `ell`. -/\ndef CoonsAdjacentGrowth.Partitions (k ell n : ℕ) :=\n  {a : ℕ →₀ ℕ // (∀ i, a i ≤ k) ∧ CoonsAdjacentGrowth.weight ell a = n}\n\nnoncomputable def CoonsAdjacentGrowth.count (k ell n : ℕ) : ℕ :=\n  Nat.card (CoonsAdjacentGrowth.Partitions k ell n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\log b_{k,\\ell}(n)}{\\log n}",
+      "id": "log-ratio",
+      "lean_fragment": "noncomputable def CoonsAdjacentGrowth.readout (k ell n : ℕ) : ℝ :=\n  Real.log (CoonsAdjacentGrowth.count k ell n) / Real.log n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The limsup is taken in the extended reals along the natural numbers, with\n\\[\nA(k,\\ell)=\\inf_{\\substack{N\\in\\mathbb N\\\\N\\ge 2}}\n\\sup_{\\substack{n\\in\\mathbb N\\\\n\\ge N}}\n\\frac{\\log b_{k,\\ell}(n)}{\\log n}.\n\\]",
+      "id": "natural-tail-limsup",
+      "lean_fragment": "noncomputable def CoonsAdjacentGrowth.exponent (k ell : ℕ) : EReal :=\n  ⨅ (N : ℕ) (_ : 2 ≤ N), ⨆ (n : ℕ) (_ : N ≤ n), (CoonsAdjacentGrowth.readout k ell n : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer \\(\\ell\\ge 2\\) and every integer \\(k\\ge \\ell-1\\), is\n\\[\nA(k,\\ell)<A(k+1,\\ell)?\n\\]",
+      "id": "strict-adjacent-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ell : ℕ, 2 ≤ ell → ∀ k : ℕ, ell - 1 ≤ k →\n    CoonsAdjacentGrowth.exponent k ell < CoonsAdjacentGrowth.exponent (k + 1) ell",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-563c5cb2bac59abb02db15a9c9b3c152609c7552",
+  "reading": {
+    "en": {
+      "contribution": "The formal target counts the finite multiplicity functions for each natural input and compares their all-input limsup exponents at consecutive bounds in the same radix. The cited TrureTuring declaration gives a negative answer by computing both exponents as 1/2 at radix four and bounds five and six.",
+      "credit": "Michael Coons posed the comparison in §3, printed page 7 of arXiv:2611.08109v1 (2026). The negative answer is the work of the TrureTuring contributors, recorded as D5.S1.Digit.CoonsAdjacentGrowthRefutation.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Raising the bound k preserves every partition already counted. Coons asks whether the upper growth exponent must increase strictly whenever the bound rises by one.",
+      "statement": "For integers \\(\\ell\\ge 2\\), \\(k\\ge \\ell-1\\), and \\(n\\ge 0\\), let \\(b_{k,\\ell}(n)\\) be the number of partitions of \\(n\\) into powers of \\(\\ell\\), using each power at most \\(k\\) times. Thus \\(b_{k,\\ell}(n)\\) counts the finitely supported sequences \\((a_i)_{i\\ge 0}\\) with \\(a_i\\in\\{0,\\ldots,k\\}\\) and \\(\\sum_{i\\ge 0}a_i\\ell^i=n\\).\n\nWrite \\(A(k,\\ell)=\\limsup_{n\\to\\infty}\\frac{\\log b_{k,\\ell}(n)}{\\log n}\\). For every integer \\(\\ell\\ge 2\\) and every integer \\(k\\ge \\ell-1\\), is\n\\[\nA(k,\\ell)<A(k+1,\\ell)?\n\\]",
+      "title": "Do ℓ-ary partition limsup exponents strictly increase with the multiplicity bound? (Coons)"
+    },
+    "zh": {
+      "contribution": "形式目标对每个自然数输入计数有限支撑的重数函数，并在同一基数下比较相邻上限的上极限增长指数。TrureTuring 的固定声明在基数为 4、上限分别为 5 和 6 时得到相同的指数 1/2，由此否证该命题。",
+      "credit": "Michael Coons 在 2026 年的 arXiv:2611.08109v1 第 3 节印刷第 7 页提出此问。否证归功于 TrureTuring 贡献者，对应提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 中的 D5.S1.Digit.CoonsAdjacentGrowthRefutation.result。",
+      "motivation": "提高重数上限会保留原先计入的每一种分拆。Coons 问，当每种幂多允许使用一次时，分拆数的上极限增长指数是否一定严格增大。",
+      "statement": "对整数 \\(\\ell\\ge 2\\)、\\(k\\ge \\ell-1\\) 和 \\(n\\ge 0\\)，记 \\(b_{k,\\ell}(n)\\) 为把 \\(n\\) 分拆成 \\(\\ell\\) 的幂、且每种幂最多使用 \\(k\\) 次的方案数。也就是说，\\(b_{k,\\ell}(n)\\) 计数满足 \\(a_i\\in\\{0,\\ldots,k\\}\\) 且 \\(\\sum_{i\\ge 0}a_i\\ell^i=n\\) 的有限支撑序列 \\((a_i)_{i\\ge 0}\\)。\n\n记 \\(A(k,\\ell)=\\limsup_{n\\to\\infty}\\frac{\\log b_{k,\\ell}(n)}{\\log n}\\)。对每个整数 \\(\\ell\\ge 2\\) 和每个整数 \\(k\\ge \\ell-1\\)，是否都有\n\\[\nA(k,\\ell)<A(k+1,\\ell)?\n\\]",
+      "title": "ℓ 进制分拆的上极限增长指数是否随重数上限严格递增？（Coons）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-135730-064B-CoonsStrictAdjacentMultiplicityGrowth",
+  "review_scope": {
+    "boundary_cases": "All zero digits give the sole partition of zero. Base expansions give exactly one partition at k=ℓ−1, including ℓ=2 and k=1. Starting each tail at N≥2 excludes the undefined ordinary logarithmic ratios at n=0 and n=1.",
+    "correspondence": {
+      "conclusion": "The proposition requires the exponent at k to be strictly less than the exponent at k+1 in the same radix. The strict inequality has the same direction as the displayed question in §3.",
+      "correspondence": "The sum a(i)ℓ^i, coordinate bounds and subtype cardinality give exactly the coefficient count in §2. Natural logarithms provide the same quotient for any common logarithm base greater than one. The infimum of all admissible tail suprema gives the source limsup.",
+      "definitions": "Section 1 defines b_{k,ℓ}(n) by partitions into powers of ℓ with at most k copies per power. The §2 generating product uses exponent i for the power attached to the ith digit. The Lean subtype counts the resulting multiplicity functions once each and the readout uses their cardinality.",
+      "hypotheses": "The outer quantifier covers every natural radix ℓ ≥ 2 and the inner quantifier covers every natural bound k ≥ ℓ−1. The explicit §3 bound admits k=1 at radix two. Each exponent takes natural inputs in every tail starting at N ≥ 2.",
+      "reviewer": "site-review-gR1iVA_ZqG1TwTnh8UjjPNjJAwxUa8hpv-x2qhVgfdA",
+      "scope": "The target captures the full universal upper-exponent display raised by Coons in §3. The adjoining liminf question, CW2 and the other digit-set questions have their own source locations. The fixed TrureTuring result concerns the negation of this upper-exponent statement.",
+      "source_statement": "Michael Coons, arXiv:2611.08109v1, §3, printed page 7, asks whether the limsup of log b_{k,ℓ}(n)/log n is strictly less than its counterpart at k+1 for all k ≥ ℓ−1. The display follows “As a generalisation, we ask whether it is always the case that”."
+    },
+    "dependencies": "The target uses Mathlib finite-support sums, natural cardinality, Real.log and the complete order on EReal. Section 2 confirms the indexing in the count, and the formal target uses only the displayed definitions and parameter inequalities.",
+    "domains": "Radices, multiplicity limits, digit positions, coefficients and partitioned integers are natural numbers. A multiplicity function has finite support and carries the bound at every position. Logarithmic ratios are real and the tail suprema and infimum live in EReal.",
+    "nonvacuity": "For each allowed ℓ and k, ordinary base-ℓ digits give at least one representative of each n, and any occupied position satisfies ℓ^i≤n, so there are only finitely many representatives. The thresholds include N=2 and every eligible tail contains n=N.",
+    "preparer": "site-publication-563c5cb2bac59abb02db15a9c9b3c152609c7552",
+    "reviewer": "site-review-gR1iVA_ZqG1TwTnh8UjjPNjJAwxUa8hpv-x2qhVgfdA",
+    "source_sha256": "509ea623af61fd82fd9f1f27e0af75351bc7e7515bc868ec9800e802cb45eab9",
+    "target_digest": "a6ebd6d2a9d33b546a88e0ae50ec68440e0091bea5965415778fd69978e3c3b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Coons"
+    ],
+    "locator": "§3, “Further remarks,” printed p. 7, the displayed limsup comparison after “As a generalisation, we ask whether it is always the case that” in the final paragraph before Acknowledgements.",
+    "path": "README.md",
+    "prior_credit": "Michael Coons posed the strict limsup comparison in §3. The TrureTuring contributors established A(5,4) = A(6,4) = 1/2 and used this equality to refute the universal comparison.",
+    "revision": "563c5cb2bac59abb02db15a9c9b3c152609c7552",
+    "sha256": "509ea623af61fd82fd9f1f27e0af75351bc7e7515bc868ec9800e802cb45eab9"
+  },
+  "source_digest": "509ea623af61fd82fd9f1f27e0af75351bc7e7515bc868ec9800e802cb45eab9",
+  "sources": {
+    "README.md": {
+      "sha256": "509ea623af61fd82fd9f1f27e0af75351bc7e7515bc868ec9800e802cb45eab9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finsupp.Basic\nimport Mathlib.Algebra.BigOperators.Finsupp.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Data.EReal.Basic\n\nopen scoped BigOperators\n\n/-- The value of a finitely supported multiplicity function in radix `ell`. -/\nnoncomputable def CoonsAdjacentGrowth.weight (ell : ℕ) (a : ℕ →₀ ℕ) : ℕ :=\n  a.sum (fun i d => d * ell ^ i)\n\n/-- Partitions with at most `k` copies of each power of `ell`. -/\ndef CoonsAdjacentGrowth.Partitions (k ell n : ℕ) :=\n  {a : ℕ →₀ ℕ // (∀ i, a i ≤ k) ∧ CoonsAdjacentGrowth.weight ell a = n}\n\nnoncomputable def CoonsAdjacentGrowth.count (k ell n : ℕ) : ℕ :=\n  Nat.card (CoonsAdjacentGrowth.Partitions k ell n)\n\nnoncomputable def CoonsAdjacentGrowth.readout (k ell n : ℕ) : ℝ :=\n  Real.log (CoonsAdjacentGrowth.count k ell n) / Real.log n\n\n/-- The limsup of the log ratio along all natural inputs tending to infinity. -/\nnoncomputable def CoonsAdjacentGrowth.exponent (k ell : ℕ) : EReal :=\n  ⨅ (N : ℕ) (_ : 2 ≤ N), ⨆ (n : ℕ) (_ : N ≤ n), (CoonsAdjacentGrowth.readout k ell n : EReal)\n\n/-- Michael Coons's strict comparison of adjacent limsup exponents in §3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ell : ℕ, 2 ≤ ell → ∀ k : ℕ, ell - 1 ≤ k →\n    CoonsAdjacentGrowth.exponent k ell < CoonsAdjacentGrowth.exponent (k + 1) ell\n",
+    "state": "preparing",
+    "target_digest": "a6ebd6d2a9d33b546a88e0ae50ec68440e0091bea5965415778fd69978e3c3b5"
+  },
+  "target_id": "proposition"
+}

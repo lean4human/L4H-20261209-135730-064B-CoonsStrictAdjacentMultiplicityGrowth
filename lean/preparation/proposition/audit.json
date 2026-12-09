@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the unique function has empty support. At n=1 the coefficient of 1=ℓ^0 is one and the others vanish. Zero padding leaves the finitely supported function unchanged.",
+      "clause": "partition-count",
+      "conclusion": "The result is b_{k,ℓ}(n), with each allowed multiplicity sequence counted once. This is also the coefficient of z^n in the §2 product.",
+      "definitions": "A finitely supported natural function represents one multiplicity sequence. The weight is the finite sum of a(i)ℓ^i, Partitions imposes that weight equal to n and Nat.card counts the subtype.",
+      "dependencies": "Mathlib supplies Finsupp.sum and Nat.card. The prose definition in §1 and generating product in §2 agree on ℓ^i, resolving the mismatched exponent index in the opening display.",
+      "hypotheses": "The count is used with ℓ≥2 and k≥ℓ−1. Membership in Partitions requires each digit to be at most k and the sum to equal n. Natural-valued digits enforce the lower bound zero.",
+      "nonvacuity": "The ordinary base-ℓ expansion fits the bound k≥ℓ−1. Any nonzero digit has ℓ^i≤n, bounding the occupied positions, and only k+1 values are possible at each position.",
+      "quantifiers": "The count is specified at each natural n for every admissible radix and bound. Within a multiplicity function, the bound applies to every natural digit position i.",
+      "scope_and_credit": "This clause formalizes the partition count used by Coons in §1 and §2 and reused in his §3 question. The later TrureTuring declaration uses the same carrier and weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean readout is total on the naturals. Both n=0 and n=1 are outside every tail because the threshold is at least 2, so their totalized values never enter the source comparison.",
+      "clause": "log-ratio",
+      "conclusion": "The ratio is exactly the logarithmic readout in the source. Changing the common logarithm base to the natural logarithm preserves its value because the conversion factors cancel.",
+      "definitions": "Real.log of the natural count coerced to ℝ gives the numerator. Real.log of n coerced to ℝ gives the denominator, and real division yields the value in the §3 display.",
+      "dependencies": "The real ratio uses the preceding cardinality and Mathlib Real.log. The integer parameters and the partition carrier impose the positivity needed for the ordinary source logarithm.",
+      "hypotheses": "For ℓ≥2 and k≥ℓ−1 the count is positive by the base expansion. For n≥2, which holds throughout each exponent tail, log n is strictly positive.",
+      "nonvacuity": "All n≥2 have a finite positive count and a positive denominator. For example, k=ℓ−1 gives count one and hence a well-defined zero readout at each such n.",
+      "quantifiers": "At each natural input n in an admissible tail, the readout takes the count with the corresponding fixed k and ℓ and divides its logarithm by log n.",
+      "scope_and_credit": "This is the pointwise expression under each limsup in Coons’s §3 display. The target later compares two such sequences at the same radix, with the bound increased by one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the nested binders, an empty inner supremum for n<N contributes the bottom of EReal and an empty inner infimum for N<2 contributes the top. The excluded logarithmic ratios therefore have no effect.",
+      "clause": "natural-tail-limsup",
+      "conclusion": "The exponent is the full limsup as n tends to infinity through ℕ. Each inner supremum uses the entire indicated tail, and each outer infimum uses all admissible cutoffs.",
+      "definitions": "The real readout is coerced to EReal before taking the supremum on each natural tail and then the infimum over thresholds. This is the tail formula for the source limsup.",
+      "dependencies": "The definition uses the real readout and the complete lattice structure on EReal. The exponent has no extra finiteness hypothesis, and the elementary bound on occupied positions keeps the source ratios bounded on the admissible tails.",
+      "hypotheses": "The inequality N≥2 ensures n≥2 in every included tail. Starting at two gives a cofinal family of natural tails and keeps the ordinary logarithmic quotient defined.",
+      "nonvacuity": "Threshold two is admissible and every admissible tail contains its threshold. The count has a polynomial upper bound for fixed ℓ and k because only positions with ℓ^i≤n can be occupied.",
+      "quantifiers": "For each fixed k and ℓ the infimum ranges over every natural N≥2. At each such N the supremum ranges over every natural n≥N.",
+      "scope_and_credit": "This clause represents both upper limits in Coons’s comparison on printed page 7. His next sentence, “What about the limit inferiors?”, raises a separate problem at the same location.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admissible multiplicity bound is included at every radix. In particular, the explicit §3 range includes k=1 at radix two even though the introduction starts with k and ℓ at least two.",
+      "clause": "strict-adjacent-comparison",
+      "conclusion": "The left exponent must be strictly less than the right exponent. The formal target records this universal affirmative claim, which permits a negative answer by refuting the claim at one admissible pair.",
+      "definitions": "Both sides call CoonsAdjacentGrowth.exponent on the bounded-digit count and the entire sequence of its logarithmic readouts. The two calls differ by one in the first argument.",
+      "dependencies": "The comparison uses the preceding count, real logarithmic readout and extended-real limsup definitions. It needs no assumption about the existence of an ordinary limit or the sign of the strict comparison.",
+      "hypotheses": "The conditions are precisely ℓ≥2 and k≥ℓ−1, using the base radix domain from §1 and the lower bound explicit in §3. The parameter k+1 automatically satisfies the same lower bound.",
+      "nonvacuity": "The quantifier range contains, for example, ℓ=4 and k=5. Both exponents there have positive finite partition counts in all tails, so a comparison of the two sides genuinely tests strictness.",
+      "quantifiers": "The target universally quantifies over natural ℓ with 2≤ℓ and then over natural k with ℓ−1≤k. The second exponent uses the same ℓ and the consecutive bound k+1.",
+      "scope_and_credit": "The full strict upper-limit question is Coons’s 2026 §3 question. The fixed TrureTuring result gives equality of the two exponents at radix four and bounds five and six, so it supplies the negation of the entire universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51b1e02399153f3df9ece9de64e9907e1acfdd1266f5b5cbd699b90518679f75",
+  "repository": "lean4human/L4H-20261209-135730-064B-CoonsStrictAdjacentMultiplicityGrowth",
+  "reviewer_operation": "site-review-gR1iVA_ZqG1TwTnh8UjjPNjJAwxUa8hpv-x2qhVgfdA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the bounded multiplicity count of §1 and §2, the logarithmic readout, the limsup over all natural inputs and every admissible same-radix strict comparison in §3, including the binary endpoint. The generating product resolves the introductory index typo. Section 3 asks the liminf follow-up separately, so it has its own source coordinate. Coons posed the registered proposition and the TrureTuring contributors supplied the later refutation.",
+  "source_digest": "509ea623af61fd82fd9f1f27e0af75351bc7e7515bc868ec9800e802cb45eab9",
+  "target_id": "proposition"
+}
